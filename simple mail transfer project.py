@@ -1,27 +1,25 @@
-#email automation
-#otp generation
-import random
-import math
-import smtplib# simple mail tarnsfer protocol
+"""Local email OTP exercise. Set SMTP_USER and SMTP_PASSWORD before running."""
+import os
+import secrets
+import smtplib
+import ssl
+from email.message import EmailMessage
 
-digits = "0123456789"
-OTP=""
+def main():
+    code = f"{secrets.randbelow(1000000):06d}"
+    message = EmailMessage()
+    message["From"] = os.environ["SMTP_USER"]
+    message["To"] = input("Test email address: ").strip()
+    message["Subject"] = "Your test verification code"
+    message.set_content(f"Verification code: {code}")
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as smtp:
+        smtp.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
+        smtp.send_message(message)
+    for _ in range(3):
+        if input("Code: ").strip() == code:
+            print("Verified")
+            return
+        print("Incorrect code")
 
-for i in range(6):
-    OTP+=digits[math.floor(random.random()*10)]
-otp=OTP+ "is your otp"
-msg=otp
-
-s=smtplib.SMTP("smtp.gmail.com",587)
-s.starttls()
-s.login("shyam9100197195@gmail.com","iwko nrok rugy rxhc")
-user="shyam9100197195@gmail.com"
-email=input("enter the mail_id")
-s.sendmail(user, email, msg)
-
-while True:
-    a=input("validate the otp")
-    if a==OTP:
-        print("Account successfully verified")
-    else:
-        print("Invalid otp")
+if __name__ == "__main__":
+    main()
