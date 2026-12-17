@@ -1,0 +1,128 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f2;
+}
+
+/* Main Container */
+.main-content .container {
+    width: 100%;
+    min-height: calc(100vh - 40px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* Note Box */
+.note-box {
+    width: 100%;
+    max-width: 550px;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.note-box h1 {
+    color: #174c36;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* Form */
+.note-box label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 18px;
+    color: #333;
+    font-weight: bold;
+}
+
+.note-box input,
+.note-box textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+.note-box input:focus,
+.note-box textarea:focus {
+    border-color: #174c36;
+}
+
+.note-box textarea {
+    resize: vertical;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 13px;
+    background: #174c36;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.buttons button:hover {
+    background: #236b4c;
+}
+
+.buttons .cancel {
+    flex: 1;
+    text-align: center;
+    padding: 13px;
+    background: #e8e8e8;
+    color: #333;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.buttons .cancel:hover {
+    background: #d5d5d5;
+}
+
+.message {
+    color: green;
+    margin-top: 10px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .main-content .container {
+        padding: 15px;
+    }
+
+    .note-box {
+        padding: 22px;
+    }
+
+    .note-box h1 {
+        font-size: 24px;
+    }
+}

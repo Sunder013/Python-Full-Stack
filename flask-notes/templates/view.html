@@ -1,0 +1,35 @@
+{% extends 'dashboard.html' %}
+
+{% block title %}
+<title>View Note</title>
+{% endblock %}
+
+{% block content %}
+
+<main class="main-content">
+    <div class="container">
+        <div class="note-box">
+
+            <h1>View Note</h1>
+            <p class="subtitle">Your Personal Note</p>
+
+            <label>Created At:</label>
+            <input type="text"
+                   value="{{ notes.created_at }}"
+                   readonly>
+
+            <label>Note Title:</label>
+            <input type="text"
+                   value="{{ notes.title }}"
+                   readonly>
+
+            <label>Note Description:</label>
+            <textarea rows="7" readonly>{{ notes.description }}</textarea>
+
+            <a href="{{ url_for('viewnotes') }}">Back to Notes</a>
+
+        </div>
+    </div>
+</main>
+
+{% endblock %}

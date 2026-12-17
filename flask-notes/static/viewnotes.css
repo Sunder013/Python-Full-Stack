@@ -1,0 +1,185 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f2;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #1b4332;
+    font-size: 32px;
+}
+
+.add-btn {
+    background: #2d6a4f;
+    color: white;
+    padding: 14px 24px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.add-btn:hover {
+    background: #1b4332;
+}
+
+/* Notes Grid */
+
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Note Card */
+
+.note-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+}
+
+.note-card h2 {
+    color: #1b4332;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+.note-card p {
+    color: #555;
+    line-height: 1.6;
+    word-wrap: break-word;
+    min-height: 30px;
+}
+
+/* Note Date */
+
+.note-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    color: #888;
+    font-size: 13px;
+}
+
+/* Action Buttons */
+
+.note-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.note-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 11px 10px;
+    text-decoration: none;
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* View Button */
+
+.view-btn {
+    background: #2874a6;
+}
+
+.view-btn:hover {
+    background: #1b4f72;
+}
+
+/* Update Button */
+
+.update-btn {
+    background: #d4a017;
+}
+
+.update-btn:hover {
+    background: #a67c00;
+}
+
+/* Delete Button */
+
+.delete-btn {
+    background: #c0392b;
+}
+
+.delete-btn:hover {
+    background: #922b21;
+}
+
+/* Empty Message */
+
+.empty-message {
+    color: #555;
+    padding: 20px;
+}
+
+/* Back Button */
+
+.back-btn {
+    display: inline-block;
+    margin-top: 35px;
+    background: #1b4332;
+    color: white;
+    padding: 13px 24px;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.back-btn:hover {
+    background: #2d6a4f;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .note-actions {
+        flex-direction: column;
+    }
+
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% block title %}<title>NoteBook · Dashboard</title>{% endblock %}
+<link rel="stylesheet" href="/static/dashboard.css">
+{% block addcss %}{% endblock %}
+</head>
+<body>
+{% set menu = [
+ ('dashboard','Dashboard','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'),
+ ('addnotes','Add note','M12 4v16M4 12h16'),
+ ('viewnotes','My notes','M5 3h14v18H5z M9 8h6M9 12h6M9 16h3'),
+ ('uploadfile','Upload file','M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6'),
+ ('viewfiles','My files','M3 5h7l2 3h9v12H3z'),
+ ('getexcel','Export to Excel','M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4')
+] %}
+{% macro icon(path) %}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="{{ path }}"/></svg>{% endmacro %}
+<div class="dashboard">
+  <aside>
+    <a class="brand" href="/dashboard">NoteBook</a>
+    <nav>
+    {% for endpoint,label,path in menu %}
+      <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ icon(path) }}{{ label }}</a>
+    {% endfor %}
+    </nav>
+    <div class="profile">{{ session.user }}<a href="/logout">Log out →</a></div>
+  </aside>
+  <div class="workspace">
+    {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+    {% block content %}
+    <main>
+      <small>Personal workspace</small>
+      <h1>Dashboard</h1>
+      <form class="search" role="search" method="get" action="/dashboard">
+        {{ icon('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6') }}
+        <input type="search" name="q" aria-label="Search notes and files" placeholder="Search notes and files" value="{{ query }}">
+        <button>Search</button>
+      </form>
+      {% if query %}
+        <div class="header"><h2>Results for “{{ query }}”</h2><a href="/dashboard">Clear search</a></div>
+        {% for note in notes %}<a class="result" href="{{ url_for('view', notesid=note.notesid) }}">Note · {{ note.title }}</a>{% endfor %}
+        {% for file in files %}<a class="result" href="{{ url_for('viewfile', fileid=file.filesid) }}">File · {{ file.filename }}</a>{% endfor %}
+        {% if not notes and not files %}<p>No matches. Try a different keyword.</p>{% endif %}
+      {% else %}
+        <h2>Quick actions</h2>
+        <section class="cards">
+        {% for endpoint,label,path in menu[1:5] %}
+          <a class="card" href="{{ url_for(endpoint) }}">
+            {{ icon(path) }}<strong>{{ label }}</strong>
+            <span>{{ ['Write a new note','Read and edit saved notes','Save a document','Browse and download files'][loop.index0] }}</span>
+          </a>
+        {% endfor %}
+        </section>
+        <section class="export">
+          <div><h2>Export your notes</h2><p>Download all your notes as an Excel workbook.</p></div>
+          <a class="add-btn" href="{{ url_for('getexcel') }}">↓ Download .xlsx</a>
+        </section>
+      {% endif %}
+    </main>
+    {% endblock %}
+  </div>
+</div>
+</body>
+</html>

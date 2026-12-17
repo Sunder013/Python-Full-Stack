@@ -1,0 +1,65 @@
+{% extends 'dashboard.html' %}
+{% block title %}<title>My files</title>{% endblock %}
+{% block content %}
+<main class="main-content">
+    <div class="container">
+
+        <div class="header">
+            <h1>My Files</h1>
+
+            <a href="{{ url_for('uploadfile') }}" class="add-btn">
+                + Add File
+            </a>
+        </div>
+
+        <div class="notes-container">
+
+            {% for file in files %}
+
+            <div class="note-card">
+
+                <h2>{{ file.filename }}</h2>
+
+                <div class="note-footer">
+                    <span>{{ file.created_at }}</span>
+                </div>
+
+<div class="note-actions">
+
+    <a href="/viewfile/{{ file.filesid }}"
+       class="view-btn">
+       View File
+    </a>
+
+    <a href="{{ url_for('downloadfile', filesid=file.filesid) }}"
+       class="update-btn">
+       Download File
+    </a>
+
+    <form method="post" action="{{ url_for('deletefile', filesid=file.filesid) }}"
+          onsubmit="return confirm('Delete this file permanently?')">
+        <button class="delete-btn">Delete</button>
+    </form>
+
+</div>
+
+            </div>
+
+            {% endfor %}
+
+            {% if not files %}
+                <h3 class="empty-message">
+                    No Files Available
+                </h3>
+            {% endif %}
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'account.html' %}
+{% block content %}
+
+    <div class="container">
+
+        <h1>Register</h1>
+
+        <form method="POST">
+
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" placeholder="Enter your name" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter your password" required>
+
+            <label for="address">Address</label>
+            <input id="address" type="text" name="address" placeholder="Enter your address" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+    </div>
+
+<a href="/login">Already registered? Log in</a>
+{% endblock %}
